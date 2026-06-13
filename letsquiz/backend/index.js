@@ -161,10 +161,12 @@ const url =
   process.env.DATABASE ||
   "mongodb+srv://ashwin:L73LFmAD66yVJkdB@cluster0.bmzbyjh.mongodb.net/LetsQuiz?retryWrites=true&w=majority";
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  //.log(`listening on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    //.log(`listening on http://localhost:${PORT}`);
+  });
+}
 
 mongoose
   .connect(url, { useNewUrlParser: true })
@@ -174,3 +176,5 @@ mongoose
   .catch((e) => {
     //.log(e);
   });
+
+module.exports = app;
