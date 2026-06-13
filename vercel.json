@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/letsquiz/backend/index.js"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "/letsquiz/backend/index.js"
+    },
+    {
+      "source": "/toggleActivityStatus/:path*",
+      "destination": "/letsquiz/backend/index.js"
+    },
+    {
+      "source": "/toggleschedule/:path*",
+      "destination": "/letsquiz/backend/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/letsquiz/frontend/dist/$1"
+    }
+  ]
+}
